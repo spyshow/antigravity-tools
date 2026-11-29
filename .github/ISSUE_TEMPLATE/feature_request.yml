@@ -1,0 +1,37 @@
+name: Feature or Module Proposal
+description: Suggest an improvement, new static audit rule, or new PluginModule
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or developer workflow gap
+      description: What are you trying to accomplish today, and where is the friction?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the feature, MCP tool, analyzer rule, or PluginModule you have in mind.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Module area
+      options:
+        - Prompt Library
+        - Strategic Roadmap Planner
+        - Codebase Ideation & Security/Perf Audit
+        - Agency Agents Hub
+        - CLI / Installer / DX
+        - New PluginModule
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Willing to contribute?
+      options:
+        - label: I'd be interested in opening a PR for this if the design looks good

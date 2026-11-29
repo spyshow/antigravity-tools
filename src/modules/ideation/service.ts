@@ -897,7 +897,7 @@ export class IdeationService {
     }
 
     lines.push(`---`);
-    lines.push(`*Generated autonomously by Antigravity Tools Ideation Engine — Inspired by Aperant.*`);
+    lines.push(`*Generated locally with [Antigravity Tools](https://github.com/spyshow/antigravity-tools) Ideation Engine — Offline-first security, performance & quality audit.*`);
 
     return lines.join('\n');
   }

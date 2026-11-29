@@ -5,7 +5,7 @@
 <h1 align="center">Antigravity Tools</h1>
 
 <p align="center">
-  <strong>A local-first, modular developer productivity plugin for <a href="https://antigravity.google/docs/plugins/">Google Antigravity</a> featuring a Prompt Library, AI Strategic Roadmap Planner, Codebase Ideation & Security Auditor, and Agency Agents Integration Hub.</strong>
+  <strong>A free, local-first, zero-dependency developer productivity toolkit for <a href="https://antigravity.google/docs/plugins/">Google Antigravity</a>, any MCP client (Claude Desktop, Cursor, Windsurf, Cline), or standalone use — featuring a Prompt Library, AI Strategic Roadmap Planner, Codebase Ideation & Security Auditor, and Agency Agents Integration Hub.</strong>
 </p>
 
 <p align="center">
@@ -13,10 +13,16 @@
   <a href="./package.json"><img src="https://img.shields.io/badge/Version-1.4.0-0ea5e9?style=flat-square" alt="Version"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-18%2B-green?style=flat-square" alt="Node.js"></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.7%2B-3178c6?style=flat-square" alt="TypeScript"></a>
-  <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP-JSON--RPC%202.0-8b5cf6?style=flat-square" alt="MCP Protocol"></a>
-  <a href="./package.json"><img src="https://img.shields.io/badge/License-Apache--2.0-orange?style=flat-square" alt="License"></a>
-  <a href="#-development--testing"><img src="https://img.shields.io/badge/Tests-30%2F30%20Passing-brightgreen?style=flat-square" alt="Tests"></a>
+  <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP-23%20Tools-8b5cf6?style=flat-square" alt="MCP Protocol"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-orange?style=flat-square" alt="License"></a>
+  <a href="#-development--testing"><img src="https://img.shields.io/badge/Tests-34%2F34%20Passing-brightgreen?style=flat-square" alt="Tests"></a>
 </p>
+
+> **Try it in 30 seconds (no API key or IDE setup required):**
+> ```bash
+> git clone https://github.com/spyshow/antigravity-tools.git && cd antigravity-tools && npm install && npm run build && npm run ui
+> ```
+> Or install directly into Google Antigravity with one command: `npm run install-plugin` (preview first with `node dist/cli.js install-plugin --dry-run`).
 
 ---
 
@@ -48,6 +54,7 @@
   - [Extending with New Modules](#extending-with-new-modules)
 - [Development & Testing](#-development--testing)
 - [Troubleshooting](#-troubleshooting)
+- [Community & Contributing](#-community--contributing)
 - [License](#-license)
 
 ---
@@ -142,20 +149,27 @@ Native TypeScript bridge for the 280+ specialist skills from [Agency Agents](htt
 
 ### Option A: Install as a Google Antigravity Plugin (Recommended)
 
-#### 1. Clone and Build
+#### 1. Clone, Build, and Install in One Step
 ```bash
 git clone https://github.com/spyshow/antigravity-tools.git
 cd antigravity-tools
 npm install
 npm run build
+npm run install-plugin
 ```
 
-*(Optional)* Verify everything compiles and passes all 30 tests:
+`npm run install-plugin` automatically copies the plugin bundle into `~/.gemini/config/plugins/antigravity-tools` and registers both the plugin and sidecar inside `~/.gemini/config/config.json` (preserving all existing plugins and settings). Pass `--dry-run` (`node dist/cli.js install-plugin --dry-run`) to preview paths before writing anything.
+
+*(Optional)* Verify everything compiles and passes all 34 tests:
 ```bash
 npm test
 ```
 
-#### 2. Copy Plugin Files to Antigravity's Global Plugins Directory
+#### 2. Restart Antigravity
+Restart Google Antigravity (or start a new session), click the **Plugins** icon in the right-hand Auxiliary Pane, and open **Antigravity Tools**.
+
+<details>
+<summary>Manual installation steps (if you prefer copying files and editing config.json yourself)</summary>
 
 **Windows (PowerShell):**
 ```powershell
@@ -172,11 +186,7 @@ mkdir -p "$TARGET"
 cp -R dist src skills rules sidecars assets bin plugin.json mcp_config.json package.json README.md "$TARGET"
 ```
 
-> **Note:** Make sure `dist/` is included alongside `sidecars/`, because the sidecar entrypoint (`sidecars/prompt_library/dist/server.js`) imports compiled code from `dist/`.
-
-#### 3. Enable the Plugin & Sidecar in Antigravity Config
-Open `~/.gemini/config/config.json` (on Windows: `%USERPROFILE%\.gemini\config\config.json`) and ensure the plugin and sidecar entries are registered:
-
+Then ensure `~/.gemini/config/config.json` contains:
 ```json
 {
   "plugins": {
@@ -194,8 +204,7 @@ Open `~/.gemini/config/config.json` (on Windows: `%USERPROFILE%\.gemini\config\c
 }
 ```
 
-#### 4. Restart Antigravity
-Restart Google Antigravity (or start a new session), click the **Plugins** icon in the right-hand Auxiliary Pane, and open **Antigravity Tools**.
+</details>
 
 ---
 
@@ -241,9 +250,10 @@ cd antigravity-tools
 git pull
 npm install
 npm run build
+npm run install-plugin
 ```
 
-Then re-run Step 2 of **Option A** to copy updated `dist`, `src`, `skills`, `rules`, `sidecars`, `assets`, `bin`, and manifest files into `~/.gemini/config/plugins/antigravity-tools`, and restart Antigravity.
+Then restart Google Antigravity.
 
 ---
 
@@ -375,8 +385,9 @@ node dist/cli.js paste code-review-senior --var language=TypeScript --var target
 # Print full prompt JSON definition
 node dist/cli.js get systematic-debugging
 
-# Start Web Dashboard or stdio MCP Server
+# Start Web Dashboard, install plugin, or run stdio MCP Server
 node dist/cli.js ui --port 4321
+node dist/cli.js install-plugin --dry-run
 node dist/cli.js mcp
 
 # Show CLI help
@@ -478,6 +489,17 @@ npm test
 
 ---
 
+## 🤝 Community & Contributing
+
+Antigravity Tools is free, open-source software built in the open. Contributions of all sizes are welcome:
+
+- **Share a Prompt Pack:** Browse or contribute curated `{{variable}}` packs in [`community-prompts/`](./community-prompts/README.md) (no TypeScript required).
+- **Ask Questions & Share Workflows:** Use [GitHub Discussions](https://github.com/spyshow/antigravity-tools/discussions) for setup help, MCP configurations, and Show & Tell.
+- **Contribute Code or Modules:** Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) for development guidelines and our zero-runtime-dependency guardrails.
+- **Code of Conduct:** All community spaces follow [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
+
+---
+
 ## 📄 License
 
-Licensed under the [Apache-2.0 License](./package.json).
+Licensed under the [Apache-2.0 License](./LICENSE).

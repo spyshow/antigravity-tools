@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Antigravity Tools — GitHub Social Preview (1280x640)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 640px;
+      overflow: hidden;
+      background: #0b0e14;
+      color: #f0f3f8;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1280px;
+      height: 640px;
+      padding: 54px 60px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+      background:
+        radial-gradient(680px 480px at 14% 18%, rgba(56, 189, 248, 0.16), transparent 65%),
+        radial-gradient(620px 520px at 88% 82%, rgba(139, 92, 246, 0.20), transparent 65%),
+        radial-gradient(460px 360px at 56% 12%, rgba(79, 70, 229, 0.14), transparent 70%),
+        #0b0e14;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse at center, black 55%, transparent 98%);
+    }
+
+    .left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.10);
+      color: #7dd3fc;
+    }
+
+    .pill.purple {
+      border-color: rgba(167, 139, 250, 0.35);
+      background: rgba(139, 92, 246, 0.12);
+      color: #c4b5fd;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: #0d1117;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 22px;
+      line-height: 1.42;
+      color: #b6c2d6;
+      max-width: 600px;
+      font-weight: 450;
+    }
+
+    .tagline strong {
+      color: #f0f3f8;
+      font-weight: 650;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .metric {
+      background: rgba(24, 27, 36, 0.88);
+      border: 1px solid #2b3144;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    .metric-val.sky { color: #38bdf8; }
+    .metric-val.emerald { color: #34d399; }
+    .metric-val.violet { color: #c084fc; }
+
+    .metric-lbl {
+      font-size: 13px;
+      color: #8b98ae;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .repo-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: Consolas, 'JetBrains Mono', monospace;
+      font-size: 15px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .repo-bar code {
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Right Sidecar Mockup */
+    .right {
+      position: relative;
+      z-index: 2;
+    }
+
+    .window {
+      background: #131722;
+      border: 1px solid #2e364d;
+      border-radius: 18px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      overflow: hidden;
+    }
+
+    .window-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      background: #181c28;
+      border-bottom: 1px solid #282f44;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #10b981; }
+
+    .win-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #9aa5b8;
+      letter-spacing: 0.02em;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 12px 16px 10px;
+      background: #141824;
+      border-bottom: 1px solid #252b3d;
+    }
+
+    .tab {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 650;
+      padding: 7px 6px;
+      border-radius: 8px;
+      color: #8b98ae;
+      background: #1b2030;
+      border: 1px solid #283047;
+    }
+
+    .tab.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border-color: #60a5fa;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    }
+
+    .win-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scores {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .score-box {
+      background: #1a1f2e;
+      border: 1px solid #2a3147;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .score-num {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-lbl {
+      font-size: 10.5px;
+      color: #8b98ae;
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 650;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card {
+      background: #1a1f2e;
+      border: 1px solid #2a3147;
+      border-left: 3px solid #38bdf8;
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card.roadmap { border-left-color: #818cf8; }
+    .card.security { border-left-color: #10b981; }
+    .card.agency { border-left-color: #c084fc; }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .card-sub {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-family: Consolas, monospace;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge.indigo { background: rgba(129, 140, 248, 0.14); color: #a5b4fc; border-color: rgba(129, 140, 248, 0.3); }
+    .badge.green { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); }
+    .badge.purple { background: rgba(192, 132, 252, 0.14); color: #e9d5ff; border-color: rgba(192, 132, 252, 0.3); }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="grid-overlay"></div>
+
+    <div class="left">
+      <div class="pill-row">
+        <span class="pill"><span class="pill-dot"></span>Apache-2.0 • 100% Free</span>
+        <span class="pill purple">Zero Runtime Dependencies</span>
+      </div>
+
+      <div class="brand">
+        <div class="logo-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="68" height="68">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#2563eb"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#818cf8"/>
+                <stop offset="100%" stop-color="#4f46e5"/>
+              </linearGradient>
+              <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c084fc"/>
+                <stop offset="100%" stop-color="#9333ea"/>
+              </linearGradient>
+            </defs>
+            <rect width="256" height="256" rx="56" fill="#0d1117"/>
+            <polygon points="128,38 174,106 128,92 82,106" fill="url(#g1)"/>
+            <polygon points="74,122 122,108 122,196 46,218" fill="url(#g2)"/>
+            <polygon points="182,122 210,218 134,196 134,108" fill="url(#g3)"/>
+          </svg>
+        </div>
+        <div class="brand-title">Antigravity<br/>Tools</div>
+      </div>
+
+      <p class="tagline">
+        Local-first developer toolkit for <strong>Google Antigravity</strong>, any <strong>MCP client</strong>, Web UI &amp; CLI. Prompts, MoSCoW roadmaps, offline CWE audits, and 280+ Agency Agents.
+      </p>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val sky">23 Tools</div>
+          <div class="metric-lbl">Stdio MCP Server</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val emerald">0 Deps</div>
+          <div class="metric-lbl">Pure Node 18+ / TS</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val violet">Offline</div>
+          <div class="metric-lbl">Read-Only Scanning</div>
+        </div>
+      </div>
+
+      <div class="repo-bar">
+        <code>github.com/spyshow/antigravity-tools</code>
+        <span>•</span>
+        <span>npm run install-plugin</span>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="window">
+        <div class="window-top">
+          <div class="dots">
+            <span class="dot r"></span>
+            <span class="dot y"></span>
+            <span class="dot g"></span>
+          </div>
+          <div class="win-title">Antigravity Tools • Sidecar &amp; Web UI</div>
+          <div class="win-title">v1.4.0</div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab">Prompts</div>
+          <div class="tab">Roadmap</div>
+          <div class="tab active">Ideation</div>
+          <div class="tab">Agency</div>
+        </div>
+
+        <div class="win-body">
+          <div class="scores">
+            <div class="score-box">
+              <div class="score-num" style="color:#34d399;">92</div>
+              <div class="score-lbl">Security</div>
+            </div>
+            <div class="score-box">
+              <div class="score-num" style="color:#38bdf8;">88</div>
+              <div class="score-lbl">Perf</div>
+            </div>
+            <div class="score-box">
+              <div class="score-num" style="color:#c084fc;">94</div>
+              <div class="score-lbl">Quality</div>
+            </div>
+            <div class="score-box">
+              <div class="score-num" style="color:#fbbf24;">96</div>
+              <div class="score-lbl">Ideas</div>
+            </div>
+          </div>
+
+          <div class="cards">
+            <div class="card">
+              <div>
+                <div class="card-title">Prompt Library &amp; Clipboard Bridge</div>
+                <div class="card-sub">{{var:default}} live forms • Community Packs</div>
+              </div>
+              <span class="badge">8 MCP</span>
+            </div>
+
+            <div class="card roadmap">
+              <div>
+                <div class="card-title">Strategic MoSCoW Roadmap Planner</div>
+                <div class="card-sub">Codebase discovery + Rival gaps → ROADMAP.md</div>
+              </div>
+              <span class="badge indigo">7 MCP</span>
+            </div>
+
+            <div class="card security">
+              <div>
+                <div class="card-title">4-Pillar Security &amp; Perf Auditor</div>
+                <div class="card-sub">CWE-22 / 798 / 942 • worker_threads offline scan</div>
+              </div>
+              <span class="badge green">5 MCP</span>
+            </div>
+
+            <div class="card agency">
+              <div>
+                <div class="card-title">Agency Agents Integration Hub</div>
+                <div class="card-sub">280+ specialist skills • 1-click [CALL_AGENT]</div>
+              </div>
+              <span class="badge purple">3 MCP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

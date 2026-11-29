@@ -1,0 +1,30 @@
+name: Community Prompt Pack Submission
+description: Share a curated prompt or JSON prompt pack for the community library
+labels: ["prompt-pack", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want to share reusable `{{variable}}` prompts with other developers? Paste your exported JSON below (or open a PR directly under `community-prompts/`).
+  - type: input
+    id: pack_name
+    attributes:
+      label: Pack Name & Domain
+      placeholder: "e.g., TypeScript API Security Review Pack"
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: When should a developer use these prompts?
+      placeholder: "Briefly describe the workflow or problem these prompts solve."
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: Prompt Pack JSON
+      description: Export directly from Antigravity Tools (Prompts → Export) or follow the PromptItem schema.
+      render: json
+    validations:
+      required: true

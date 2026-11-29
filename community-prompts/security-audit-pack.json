@@ -1,0 +1,50 @@
+[
+  {
+    "id": "owasp-api-security-review",
+    "title": "OWASP API Security Review",
+    "description": "Audit API endpoints for BOLA/IDOR, injection, auth bypass, rate limiting, and sensitive data exposure.",
+    "category": "Security",
+    "tags": ["security", "owasp", "api", "audit", "cwe"],
+    "template": "Perform a focused OWASP API Security Top 10 review on the following {{framework:Node.js / TypeScript}} endpoint(s).\n\nTarget Files / Routes:\n{{target_routes:Check API route handlers and middleware}}\n\nAuth Model:\n{{auth_model:JWT / session-based with tenant/user ownership checks}}\n\nAudit specifically for:\n1. Broken Object Level Authorization (BOLA / IDOR) and missing ownership checks\n2. Injection (SQL, NoSQL, command, path traversal CWE-22)\n3. Excessive data exposure in responses or error stack traces\n4. Missing input validation, mass assignment, and permissive CORS\n5. Rate limiting and resource exhaustion vectors\n\nFor each finding, report: Severity (Critical/High/Medium/Low), exact file & line, CWE ID, concrete exploit scenario, and minimal patched code.",
+    "variables": [
+      { "name": "framework", "description": "Backend language or web framework", "defaultValue": "Node.js / TypeScript", "required": false },
+      { "name": "target_routes", "description": "API route files or endpoints to audit", "defaultValue": "Check API route handlers and middleware", "required": false },
+      { "name": "auth_model", "description": "Expected authentication and authorization model", "defaultValue": "JWT / session-based with tenant/user ownership checks", "required": false }
+    ],
+    "favorite": false,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "usageCount": 0
+  },
+  {
+    "id": "secret-and-config-hygiene",
+    "title": "Secrets & Config Hygiene Check",
+    "description": "Scan a codebase or git diff for hardcoded credentials, unsafe defaults, and accidental secret leaks before pushing.",
+    "category": "Security",
+    "tags": ["security", "secrets", "pre-push", "cwe-798"],
+    "template": "Inspect {{scope:the staged git diff and config files}} for credential hygiene and unsafe configuration defaults.\n\nCheck for:\n1. Hardcoded API keys, tokens, passwords, private keys, or connection strings (CWE-798)\n2. Sensitive values written to logs, error messages, or client bundles\n3. Missing `.gitignore` coverage for `.env*`, keystores, or local credential files\n4. Overly permissive CORS (`*`), debug flags enabled in production, or disabled TLS verification\n\nOutput a concise Pass/Fail checklist with exact file locations and safe remediation steps.",
+    "variables": [
+      { "name": "scope", "description": "Files, directory, or git diff to inspect", "defaultValue": "the staged git diff and config files", "required": false }
+    ],
+    "favorite": false,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "usageCount": 0
+  },
+  {
+    "id": "threat-model-feature",
+    "title": "Lightweight STRIDE Threat Model",
+    "description": "Generate a practical, developer-readable STRIDE threat model for a new feature before writing code.",
+    "category": "Security",
+    "tags": ["security", "threat-modeling", "stride", "architecture"],
+    "template": "Create a concise STRIDE threat model for the following feature:\n\nFeature: {{feature_name}}\nTrust Boundaries & Data Flow:\n{{data_flow:User input -> API/CLI -> Local filesystem or database}}\n\nDeliver:\n1. Assets worth protecting and untrusted entry points\n2. Top 5 realistic threats mapped to STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege)\n3. Concrete engineering mitigations for each threat (ranked by impact vs effort)\n4. Security test cases to add to our automated test suite",
+    "variables": [
+      { "name": "feature_name", "description": "Name of the feature or component", "defaultValue": "", "required": true },
+      { "name": "data_flow", "description": "Summary of inputs, trust boundaries, and storage", "defaultValue": "User input -> API/CLI -> Local filesystem or database", "required": false }
+    ],
+    "favorite": false,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "usageCount": 0
+  }
+]

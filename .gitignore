@@ -5,3 +5,6 @@ dist/
 Thumbs.db
 .gstack/
 .antigravity/
+.agents/
+agency-readme.md
+docs/

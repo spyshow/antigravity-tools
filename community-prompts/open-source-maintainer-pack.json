@@ -1,0 +1,50 @@
+[
+  {
+    "id": "oss-release-changelog",
+    "title": "Developer-Focused Release Notes",
+    "description": "Turn raw git commits since the last tag into crisp, impact-first release notes developers actually read.",
+    "category": "Open Source",
+    "tags": ["oss", "changelog", "release", "documentation"],
+    "template": "Generate developer-focused release notes for version {{version:v1.5.0}} based on the commits/PRs below.\n\nRaw Commits / PRs:\n{{commits:Paste git log --oneline since last release}}\n\nGuidelines:\n- Lead with user-visible impact, not internal implementation details\n- Group into: Highlights, New Features, Bug Fixes, Breaking Changes (if any), and Contributor Thanks\n- Keep bullet points scannable (1-2 lines each) and include upgrade instructions if config or CLI flags changed\n- Zero marketing hype; write directly for engineers",
+    "variables": [
+      { "name": "version", "description": "Release version tag", "defaultValue": "v1.5.0", "required": false },
+      { "name": "commits", "description": "Git log or PR list since last release", "defaultValue": "Paste git log --oneline since last release", "required": false }
+    ],
+    "favorite": false,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "usageCount": 0
+  },
+  {
+    "id": "oss-pr-review-helpful",
+    "title": "Constructive OSS Pull Request Review",
+    "description": "Review a community pull request with clarity, empathy, and actionable feedback that encourages repeat contributors.",
+    "category": "Open Source",
+    "tags": ["oss", "pr-review", "community", "mentoring"],
+    "template": "Review this community pull request for {{repo_name:our open-source repository}}.\n\nPR Context / Diff:\n{{pr_diff:Paste PR summary and diff}}\n\nReview Standards:\n1. Call out what works well genuinely (no hollow praise)\n2. Separate blocking issues (correctness, security, breaking changes) from optional polish/nits\n3. For every requested change, explain *why* it matters and suggest concrete code\n4. Keep tone direct, respectful, and welcoming to first-time contributors",
+    "variables": [
+      { "name": "repo_name", "description": "Repository or project name", "defaultValue": "our open-source repository", "required": false },
+      { "name": "pr_diff", "description": "PR description and diff", "defaultValue": "Paste PR summary and diff", "required": false }
+    ],
+    "favorite": false,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "usageCount": 0
+  },
+  {
+    "id": "oss-issue-triage-response",
+    "title": "Issue Triage & Repro Response",
+    "description": "Draft a clear, empathetic maintainer reply that acknowledges the issue, shares a workaround, or asks for minimal repro info.",
+    "category": "Open Source",
+    "tags": ["oss", "triage", "support", "community"],
+    "template": "Draft a concise, helpful maintainer response to the following GitHub issue:\n\nIssue Description:\n{{issue_text}}\n\nCurrent Status / Workaround (if known):\n{{status_notes:Need OS/Node version and minimal repro steps}}\n\nTone Rules:\n- Acknowledge the real friction before asking follow-up questions\n- Ask for at most 2-3 specific missing details\n- Be transparent about timeline without overpromising\n- Keep it under 120 words",
+    "variables": [
+      { "name": "issue_text", "description": "The user's GitHub issue text", "defaultValue": "", "required": true },
+      { "name": "status_notes", "description": "Root cause, workaround, or info needed", "defaultValue": "Need OS/Node version and minimal repro steps", "required": false }
+    ],
+    "favorite": false,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "usageCount": 0
+  }
+]

@@ -6,8 +6,34 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "agy-tools": "./bin/agy-tools.cmd",
-    "prompt-lib": "./bin/agy-tools.cmd"
+    "antigravity-tools": "./dist/cli.js",
+    "agy-tools": "./dist/cli.js",
+    "prompt-lib": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "skills",
+    "rules",
+    "sidecars",
+    "assets",
+    "bin",
+    "community-prompts",
+    "plugin.json",
+    "mcp_config.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/spyshow/antigravity-tools.git"
+  },
+  "homepage": "https://github.com/spyshow/antigravity-tools#readme",
+  "bugs": {
+    "url": "https://github.com/spyshow/antigravity-tools/issues"
   },
   "scripts": {
     "build": "tsc && node -e \"import('fs').then(fs => fs.cpSync('src/web/public', 'dist/web/public', { recursive: true, force: true }))\"",
@@ -15,18 +41,26 @@
     "start": "node dist/cli.js",
     "mcp": "node dist/mcp-server.js",
     "ui": "node dist/cli.js ui",
+    "install-plugin": "node dist/cli.js install-plugin",
     "test": "npm run build && node --test dist/tests/**/*.test.js"
   },
   "keywords": [
     "antigravity",
     "antigravity-plugin",
-    "prompt-library",
     "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "prompt-library",
     "template-variables",
+    "code-audit",
+    "roadmap",
+    "ai-agents",
+    "local-first",
+    "zero-dependencies",
     "clipboard",
     "developer-tools"
   ],
-  "author": "Antigravity Developer",
+  "author": "spyshow",
   "license": "Apache-2.0",
   "devDependencies": {
     "@types/node": "^22.13.0",

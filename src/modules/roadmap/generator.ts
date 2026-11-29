@@ -649,7 +649,7 @@ export class RoadmapGenerator {
     }
 
     lines.push(`---`);
-    lines.push(`*Generated autonomously by Antigravity Tools — Built with MoSCoW & Competitor Analysis Architecture.*`);
+    lines.push(`*Generated locally with [Antigravity Tools](https://github.com/spyshow/antigravity-tools) — Offline-first MoSCoW & Competitor Analysis Architecture.*`);
 
     return lines.join('\n');
   }

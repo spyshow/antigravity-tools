@@ -3,6 +3,7 @@ import { ModuleRegistry } from './modules/registry.js';
 import { PromptsModule } from './modules/prompts/index.js';
 import { WebDashboardServer } from './web/server.js';
 import { MCPServer } from './mcp-server.js';
+import { installAntigravityPlugin } from './installer.js';
 import { spawn } from 'child_process';
 import * as os from 'os';
 
@@ -120,18 +121,49 @@ async function main() {
       break;
     }
 
+    case 'install-plugin':
+    case 'install': {
+      const dryRun = args.includes('--dry-run');
+      let configRoot: string | undefined;
+      const configIdx = args.indexOf('--config-dir');
+      if (configIdx !== -1 && args[configIdx + 1]) {
+        configRoot = args[configIdx + 1];
+      }
+
+      try {
+        const res = installAntigravityPlugin({ configRoot, dryRun });
+        if (res.dryRun) {
+          console.log(`\n🔍 Dry run — no files written:`);
+          console.log(`  Source:  ${res.sourceDir}`);
+          console.log(`  Plugin:  ${res.pluginTargetDir}`);
+          console.log(`  Config:  ${res.configPath}`);
+          console.log(`  Entries: ${res.copiedEntries.join(', ')}\n`);
+        } else {
+          console.log(`\n✅ Antigravity Tools installed successfully!`);
+          console.log(`  Plugin directory: ${res.pluginTargetDir}`);
+          console.log(`  Config updated:   ${res.configPath}`);
+          console.log(`\nRestart Google Antigravity, then open Plugins -> Antigravity Tools in the Auxiliary Pane.\n`);
+        }
+      } catch (err: any) {
+        console.error(`\n❌ Install failed: ${err.message}\n`);
+        process.exit(1);
+      }
+      break;
+    }
+
     case 'help':
     default: {
       console.log(`
-Antigravity Tools CLI (v1.3.0)
+Antigravity Tools CLI (v1.4.0)
 
 Usage:
-  agy-tools ui [--port 4321]           Launch interactive Antigravity Tools Web Dashboard
-  agy-tools list [category]           List all prompts in library
-  agy-tools paste <id> [--var k=v]     Render prompt and copy to system clipboard
-  agy-tools get <id>                  View full prompt details as JSON
-  agy-tools mcp                       Run Antigravity Model Context Protocol (stdio)
-  agy-tools help                      Display this help message
+  agy-tools ui [--port 4321] [--no-open]   Launch interactive Antigravity Tools Web Dashboard
+  agy-tools install-plugin [--dry-run]     Install & register plugin in ~/.gemini/config
+  agy-tools list [category]                List all prompts in library
+  agy-tools paste <id> [--var k=v]         Render prompt and copy to system clipboard
+  agy-tools get <id>                       View full prompt details as JSON
+  agy-tools mcp                            Run Antigravity Model Context Protocol (stdio)
+  agy-tools help                           Display this help message
 `);
       break;
     }

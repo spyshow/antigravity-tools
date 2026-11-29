@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Antigravity Tools — 8-Slide LinkedIn Carousel</title>
+  <style>
+    @page {
+      size: 1080px 1350px;
+      margin: 0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #0b0e14;
+      color: #f0f3f8;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .slide {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      padding: 72px 76px 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      break-after: page;
+      page-break-after: always;
+      background:
+        radial-gradient(620px 520px at 14% 12%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(620px 520px at 88% 88%, rgba(139, 92, 246, 0.18), transparent 65%),
+        #0b0e14;
+    }
+
+    .slide:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1.2px, transparent 1.2px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    /* Header & Footer */
+    .slide-header, .slide-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 22px;
+      font-weight: 750;
+      color: #e2e8f0;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-num {
+      font-family: Consolas, 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+
+    .slide-footer {
+      border-top: 1px solid #242b3d;
+      padding-top: 26px;
+      font-size: 20px;
+      color: #8b98ae;
+      font-weight: 550;
+    }
+
+    .swipe-pill {
+      color: #f8fafc;
+      font-weight: 700;
+      background: rgba(99, 102, 241, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      padding: 8px 20px;
+      border-radius: 999px;
+    }
+
+    /* Main Content */
+    .slide-main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 36px;
+      padding: 28px 0;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      font-size: 20px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+
+    .kicker.purple { color: #d8b4fe; background: rgba(168, 85, 247, 0.12); border-color: rgba(192, 132, 252, 0.35); }
+    .kicker.green { color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border-color: rgba(52, 211, 153, 0.35); }
+    .kicker.amber { color: #fde68a; background: rgba(245, 158, 11, 0.12); border-color: rgba(251, 191, 36, 0.35); }
+
+    h1 {
+      font-size: 82px;
+      font-weight: 850;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+    }
+
+    h2 {
+      font-size: 64px;
+      font-weight: 850;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .accent-grad {
+      color: #60a5fa;
+    }
+
+    .accent-purple {
+      color: #c084fc;
+    }
+
+    .lead {
+      font-size: 31px;
+      line-height: 1.42;
+      color: #b6c2d6;
+      font-weight: 450;
+    }
+
+    .lead strong { color: #f8fafc; font-weight: 700; }
+
+    /* Cards & Mockups */
+    .card {
+      background: #151925;
+      border: 1px solid #2b3248;
+      border-radius: 24px;
+      padding: 34px 36px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .pillar-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .pillar-chip {
+      background: rgba(24, 29, 43, 0.9);
+      border: 1px solid #2d3650;
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pillar-chip .t { font-size: 25px; font-weight: 750; color: #f8fafc; }
+    .pillar-chip .s { font-size: 20px; color: #94a3b8; }
+
+    .compare-box {
+      border-radius: 24px;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .compare-box.bad {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+    }
+
+    .compare-box.good {
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+    }
+
+    .compare-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .list li {
+      font-size: 25px;
+      line-height: 1.38;
+      color: #dbe4f3;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .icon-mark {
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .code-box {
+      font-family: Consolas, 'JetBrains Mono', monospace;
+      background: #0d1018;
+      border: 1px solid #2b3349;
+      border-radius: 18px;
+      padding: 28px 30px;
+      font-size: 23px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .code-box .dim { color: #64748b; }
+    .code-box .var { color: #38bdf8; font-weight: 700; }
+    .code-box .ok { color: #34d399; font-weight: 700; }
+    .code-box .purp { color: #c084fc; font-weight: 700; }
+
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .score-tile {
+      background: #171c29;
+      border: 1px solid #2c354f;
+      border-radius: 18px;
+      padding: 22px 14px;
+      text-align: center;
+    }
+
+    .score-tile .n { font-size: 46px; font-weight: 850; line-height: 1.05; }
+    .score-tile .l { font-size: 18px; font-weight: 700; color: #94a3b8; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .moscow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      background: #171c29;
+      border: 1px solid #2b334a;
+      border-radius: 16px;
+      gap: 16px;
+    }
+
+    .moscow-tag {
+      font-family: Consolas, monospace;
+      font-size: 19px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .moscow-tag.must { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .moscow-tag.should { background: rgba(245, 158, 11, 0.16); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .moscow-tag.could { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    .surface-card {
+      background: #151a27;
+      border: 1px solid #2d3650;
+      border-radius: 22px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .surface-card .tag {
+      font-family: Consolas, monospace;
+      font-size: 18px;
+      font-weight: 750;
+      color: #7dd3fc;
+    }
+
+    .surface-card h3 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .surface-card p {
+      font-size: 22px;
+      line-height: 1.4;
+      color: #9aa8bf;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(147, 51, 234, 0.22));
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      border-radius: 24px;
+      padding: 34px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable SVG Defs Template inlined per header for bulletproof PDF rendering -->
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide">
+    <div class="grid-bg"></div>
+    <header class="slide-header">
+      <div class="mini-brand">
+        <svg viewBox="0 0 256 256" width="44" height="44"><defs><linearGradient id="s1a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient><linearGradient id="s1b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient><linearGradient id="s1c" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#9333ea"/></linearGradient></defs><rect width="256" height="256" rx="56" fill="#0d1117"/><polygon points="128,38 174,106 128,92 82,106" fill="url(#s1a)"/><polygon points="74,122 122,108 122,196 46,218" fill="url(#s1b)"/><polygon points="182,122 210,218 134,196 134,108" fill="url(#s1c)"/></svg>
+        Antigravity Tools
+      </div>
+      <div class="slide-num">01 / 08</div>
+    </header>
+
+    <main class="slide-main">
+      <div class="kicker">Apache-2.0 • Free &amp; Open Source</div>
+      <h1>4 AI Dev Workflows You Can Run <span class="accent-grad">100% Locally.</span></h1>
+      <p class="lead">
+        Zero cloud accounts. Zero third-party runtime dependencies. Works offline in <strong>Google Antigravity</strong>, any <strong>MCP client</strong>, Web UI, or CLI.
+      </p>
+
+      <div class="pillar-chips">
+        <div class="pillar-chip">
+          <div class="t">📚 Prompt Library</div>
+          <div class="s">{{var:default}} + OS Clipboard</div>
+        </div>
+        <div class="pillar-chip">
+          <div class="t">🗺️ MoSCoW Roadmaps</div>
+          <div class="s">Rival Gaps → ROADMAP.md</div>
+        </div>
+        <div class="pillar-chip">
+          <div class="t">🛡️ Offline Code Audits</div>
+          <div class="s">CWE Security + Perf Scores</div>
+        </div>
+        <div class="pillar-chip">
+          <div class="t">🤖 Agency Agents Hub</div>
+          <div class="s">280+ Local Specialist Skills</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span>github.com/spyshow/antigravity-tools</span>
+      <span class="swipe-pill">Swipe →</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 2: THE PROBLEM ==================== -->
+  <section class="slide">
+    <div class="grid-bg"></div>
+    <header class="slide-header">
+      <div class="mini-brand">
+        <svg viewBox="0 0 256 256" width="44" height="44"><rect width="256" height="256" rx="56" fill="#0d1117"/><polygon points="128,38 174,106 128,92 82,106" fill="#38bdf8"/><polygon points="74,122 122,108 122,196 46,218" fill="#6366f1"/><polygon points="182,122 210,218 134,196 134,108" fill="#a855f7"/></svg>
+        Antigravity Tools
+      </div>
+      <div class="slide-num">02 / 08</div>
+    </header>
+
+    <main class="slide-main">
+      <div class="kicker amber">The Problem</div>
+      <h2>Your codebase shouldn't leave your laptop just to get audited.</h2>
+
+      <div class="compare-box bad">
+        <div class="compare-title" style="color:#fca5a5;">Typical AI Dev SaaS</div>
+        <ul class="list">
+          <li><span class="icon-mark" style="color:#ef4444;">✕</span>Uploads private repos to third-party servers</li>
+          <li><span class="icon-mark" style="color:#ef4444;">✕</span>400+ npm dependencies &amp; Docker containers</li>
+          <li><span class="icon-mark" style="color:#ef4444;">✕</span>Separate paid subscriptions for prompts, audits &amp; roadmaps</li>
+        </ul>
+      </div>
+
+      <div class="compare-box good">
+        <div class="compare-title" style="color:#6ee7b7;">Antigravity Tools (Local-First)</div>
+        <ul class="list">
+          <li><span class="icon-mark" style="color:#10b981;">✓</span><div><strong>Read-only repo scanning</strong> — state isolated under ~/.gemini/</div></li>
+          <li><span class="icon-mark" style="color:#10b981;">✓</span><div><strong>0 runtime dependencies</strong> — pure Node.js 18+ &amp; TypeScript</div></li>
+          <li><span class="icon-mark" style="color:#10b981;">✓</span><div><strong>Works offline with 0 API keys</strong> (Gemini BYOK is optional)</div></li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span>Built for privacy-conscious engineers</span>
+      <span class="swipe-pill">Swipe →</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 3: PROMPT LIBRARY ==================== -->
+  <section class="slide">
+    <div class="grid-bg"></div>
+    <header class="slide-header">
+      <div class="mini-brand">
+        <svg viewBox="0 0 256 256" width="44" height="44"><rect width="256" height="256" rx="56" fill="#0d1117"/><polygon points="128,38 174,106 128,92 82,106" fill="#38bdf8"/><polygon points="74,122 122,108 122,196 46,218" fill="#6366f1"/><polygon points="182,122 210,218 134,196 134,108" fill="#a855f7"/></svg>
+        Antigravity Tools
+      </div>
+      <div class="slide-num">03 / 08</div>
+    </header>
+
+    <main class="slide-main">
+      <div class="kicker">Workflow 1 of 4 • 8 MCP Tools</div>
+      <h2>Dynamic Prompt Library &amp; Clipboard Bridge</h2>
+      <p class="lead">
+        Stop re-typing your best review, debugging, and RFC prompts from scattered markdown notes.
+      </p>
+
+      <div class="code-box">
+        <span class="dim">// Auto-detected variables with fallback defaults</span><br/>
+        Review <span class="var">{{target_code:latest git diff}}</span><br/>
+        using idiomatic <span class="var">{{language:TypeScript}}</span>.<br/><br/>
+        <span class="dim">$ agy-tools paste code-review-senior \</span><br/>
+        <span class="dim">&nbsp;&nbsp;--var language=Rust --var target_code=src/main.rs</span><br/>
+        <span class="ok">✔ Rendered &amp; copied to OS clipboard (Ctrl+V ready)</span>
+      </div>
+
+      <div class="card">
+        <ul class="list">
+          <li><span class="icon-mark" style="color:#38bdf8;">→</span><div>Live split-pane variable preview modal + instant Ctrl+K search</div></li>
+          <li><span class="icon-mark" style="color:#38bdf8;">→</span><div>Native OS clipboard bridge works even inside sandboxed IDE iframes</div></li>
+          <li><span class="icon-mark" style="color:#38bdf8;">→</span><div>2-click JSON Import/Export + starter <strong>Community Prompt Packs</strong></div></li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span>Windows • macOS • Linux native clipboard</span>
+      <span class="swipe-pill">Swipe →</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 4: STRATEGIC ROADMAP ==================== -->
+  <section class="slide">
+    <div class="grid-bg"></div>
+    <header class="slide-header">
+      <div class="mini-brand">
+        <svg viewBox="0 0 256 256" width="44" height="44"><rect width="256" height="256" rx="56" fill="#0d1117"/><polygon points="128,38 174,106 128,92 82,106" fill="#38bdf8"/><polygon points="74,122 122,108 122,196 46,218" fill="#6366f1"/><polygon points="182,122 210,218 134,196 134,108" fill="#a855f7"/></svg>
+        Antigravity Tools
+      </div>
+      <div class="slide-num">04 / 08</div>
+    </header>
+
+    <main class="slide-main">
+      <div class="kicker purple">Workflow 2 of 4 • 7 MCP Tools</div>
+      <h2>AI Strategic Roadmap &amp; Competitor Planner</h2>
+      <p class="lead">
+        Inspects your real manifests (<strong>package.json</strong>, <strong>pyproject.toml</strong>, <strong>Cargo.toml</strong>, <strong>go.mod</strong>) and turns gaps into a 3-phase MoSCoW board.
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="moscow-row">
+          <div>
+            <div style="font-size:25px; font-weight:750;">Phase 1: Foundation &amp; Core Experience</div>
+            <div style="font-size:20px; color:#94a3b8; margin-top:4px;">Codebase discovery • User stories • Acceptance criteria</div>
+          </div>
+          <span class="moscow-tag must">MUST</span>
+        </div>
+
+        <div class="moscow-row">
+          <div>
+            <div style="font-size:25px; font-weight:750;">Phase 2: Competitor Differentiation</div>
+            <div style="font-size:20px; color:#94a3b8; margin-top:4px;">Maps rival pain points (CP-xx) &amp; market gaps (GAP-xx)</div>
+          </div>
+          <span class="moscow-tag should">SHOULD</span>
+        </div>
+
+        <div class="moscow-row">
+          <div>
+            <div style="font-size:25px; font-weight:750;">Phase 3: Scale &amp; Ecosystem</div>
+            <div style="font-size:20px; color:#94a3b8; margin-top:4px;">1-click Copy Implementation Prompt + Export ROADMAP.md</div>
+          </div>
+          <span class="moscow-tag could">COULD</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span>Zero repo pollution until you click Export</span>
+      <span class="swipe-pill">Swipe →</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 5: IDEATION & AUDITS ==================== -->
+  <section class="slide">
+    <div class="grid-bg"></div>
+    <header class="slide-header">
+      <div class="mini-brand">
+        <svg viewBox="0 0 256 256" width="44" height="44"><rect width="256" height="256" rx="56" fill="#0d1117"/><polygon points="128,38 174,106 128,92 82,106" fill="#38bdf8"/><polygon points="74,122 122,108 122,196 46,218" fill="#6366f1"/><polygon points="182,122 210,218 134,196 134,108" fill="#a855f7"/></svg>
+        Antigravity Tools
+      </div>
+      <div class="slide-num">05 / 08</div>
+    </header>
+
+    <main class="slide-main">
+      <div class="kicker green">Workflow 3 of 4 • 5 MCP Tools</div>
+      <h2>Offline 4-Pillar Security &amp; Perf Auditor</h2>
+      <p class="lead">
+        Runs silently in Node <strong>worker_threads</strong> — scores your codebase 0–100 and exports <strong>IDEATION.md</strong>.
+      </p>
+
+      <div class="score-strip">
+        <div class="score-tile">
+          <div class="n" style="color:#34d399;">92</div>
+          <div class="l">Security</div>
+        </div>
+        <div class="score-tile">
+          <div class="n" style="color:#38bdf8;">88</div>
+          <div class="l">Perf</div>
+        </div>
+        <div class="score-tile">
+          <div class="n" style="color:#c084fc;">94</div>
+          <div class="l">Quality</div>
+        </div>
+        <div class="score-tile">
+          <div class="n" style="color:#fbbf24;">96</div>
+          <div class="l">Ideas</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <ul class="list">
+          <li><span class="icon-mark" style="color:#34d399;">🛡️</span><div><strong>Security Hardening:</strong> Flags path traversal (CWE-22), secrets (CWE-798), permissive CORS (CWE-942)</div></li>
+          <li><span class="icon-mark" style="color:#38bdf8;">⚡</span><div><strong>Performance:</strong> Detects blocking sync I/O &amp; caching gaps</div></li>
+          <li><span class="icon-mark" style="color:#c084fc;">🧹</span><div><strong>Quality &amp; Features:</strong> Oversized files, tech debt &amp; 1-click <strong>Promote to Roadmap</strong></div></li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span>Silent worker_threads — UI never freezes</span>
+      <span class="swipe-pill">Swipe →</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 6: AGENCY AGENTS HUB ==================== -->
+  <section class="slide">
+    <div class="grid-bg"></div>
+    <header class="slide-header">
+      <div class="mini-brand">
+        <svg viewBox="0 0 256 256" width="44" height="44"><rect width="256" height="256" rx="56" fill="#0d1117"/><polygon points="128,38 174,106 128,92 82,106" fill="#38bdf8"/><polygon points="74,122 122,108 122,196 46,218" fill="#6366f1"/><polygon points="182,122 210,218 134,196 134,108" fill="#a855f7"/></svg>
+        Antigravity Tools
+      </div>
+      <div class="slide-num">06 / 08</div>
+    </header>
+
+    <main class="slide-main">
+      <div class="kicker purple">Workflow 4 of 4 • 3 MCP Tools</div>
+      <h2>Agency Agents Hub <span class="accent-purple">(280+ Skills)</span></h2>
+      <p class="lead">
+        Native TypeScript bridge for local multi-agent specialist skills — searchable, zero manual wiring.
+      </p>
+
+      <div class="code-box">
+        <span class="dim">// 1-Click Workspace Integration Generates:</span><br/>
+        <span class="ok">✔</span> docs/agency-registry.md <span class="dim">(280+ indexed skills)</span><br/>
+        <span class="ok">✔</span> .agents/workflows/agency-pipeline.md<br/>
+        <span class="ok">✔</span> .agents/rules/inter-agent-calling.md<br/><br/>
+        <span class="purp">[CALL_AGENT: agency-security-architect]</span><br/>
+        <span class="dim">→ Copy pre-formatted handoff block in 1 click</span>
+      </div>
+
+      <div class="card">
+        <ul class="list">
+          <li><span class="icon-mark" style="color:#c084fc;">→</span><div>Auto-discovers installed <code style="color:#e2e8f0;">agency-*</code> skills across global &amp; repo folders</div></li>
+          <li><span class="icon-mark" style="color:#c084fc;">→</span><div>Built-in Quick Prompts: New Project, Add Feature, Research, Reality Check</div></li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span>Multi-agent orchestration without friction</span>
+      <span class="swipe-pill">Swipe →</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 7: 4 SURFACES, 1 CORE ==================== -->
+  <section class="slide">
+    <div class="grid-bg"></div>
+    <header class="slide-header">
+      <div class="mini-brand">
+        <svg viewBox="0 0 256 256" width="44" height="44"><rect width="256" height="256" rx="56" fill="#0d1117"/><polygon points="128,38 174,106 128,92 82,106" fill="#38bdf8"/><polygon points="74,122 122,108 122,196 46,218" fill="#6366f1"/><polygon points="182,122 210,218 134,196 134,108" fill="#a855f7"/></svg>
+        Antigravity Tools
+      </div>
+      <div class="slide-num">07 / 08</div>
+    </header>
+
+    <main class="slide-main">
+      <div class="kicker">The Architecture</div>
+      <h2>4 Surfaces. 1 Modular Core. <span class="accent-grad">0 Runtime Deps.</span></h2>
+
+      <div class="card-grid-2">
+        <div class="surface-card">
+          <div class="tag">01 • IDE PLUGIN</div>
+          <h3>Antigravity Sidecar</h3>
+          <p>Docked right inside your Auxiliary Pane with auto workspace sync.</p>
+        </div>
+
+        <div class="surface-card">
+          <div class="tag">02 • 23 MCP TOOLS</div>
+          <h3>Any MCP Client</h3>
+          <p>Works over stdio with Claude Desktop, Cursor, Windsurf &amp; Cline.</p>
+        </div>
+
+        <div class="surface-card">
+          <div class="tag">03 • LOCALHOST:4321</div>
+          <h3>Standalone Web UI</h3>
+          <p>Run the full 4-tab dashboard on any folder without any IDE plugin.</p>
+        </div>
+
+        <div class="surface-card">
+          <div class="tag">04 • TERMINAL</div>
+          <h3>Cross-Platform CLI</h3>
+          <p>Script prompt pastes, plugin installs &amp; MCP servers from your shell.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span>Extensible via one TypeScript PluginModule interface</span>
+      <span class="swipe-pill">Swipe →</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 8: CTA ==================== -->
+  <section class="slide">
+    <div class="grid-bg"></div>
+    <header class="slide-header">
+      <div class="mini-brand">
+        <svg viewBox="0 0 256 256" width="44" height="44"><rect width="256" height="256" rx="56" fill="#0d1117"/><polygon points="128,38 174,106 128,92 82,106" fill="#38bdf8"/><polygon points="74,122 122,108 122,196 46,218" fill="#6366f1"/><polygon points="182,122 210,218 134,196 134,108" fill="#a855f7"/></svg>
+        Antigravity Tools
+      </div>
+      <div class="slide-num">08 / 08</div>
+    </header>
+
+    <main class="slide-main">
+      <div class="kicker green">100% Free • Apache-2.0</div>
+      <h1>Try It Locally in <span class="accent-grad">30 Seconds.</span></h1>
+
+      <div class="code-box">
+        <span class="dim"># Clone, build, and launch standalone Web UI</span><br/>
+        git clone https://github.com/spyshow/antigravity-tools<br/>
+        cd antigravity-tools &amp;&amp; npm install &amp;&amp; npm run build<br/>
+        <span class="ok">npm run ui</span> <span class="dim"># Opens http://localhost:4321</span><br/><br/>
+        <span class="dim"># Or install directly into Google Antigravity</span><br/>
+        <span class="var">npm run install-plugin</span>
+      </div>
+
+      <div class="cta-box">
+        <div style="font-size:32px; font-weight:800; color:#ffffff;">GitHub Link in the First Comment 👇</div>
+        <div style="font-size:24px; color:#cbd5e1; line-height:1.45;">
+          • <strong>Save this carousel</strong> for your next codebase audit<br/>
+          • <strong>Star or fork</strong> at <code style="color:#7dd3fc;">github.com/spyshow/antigravity-tools</code><br/>
+          • <strong>Comment:</strong> Which workflow should become Module #5?
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span>Follow for local-first AI &amp; TypeScript tooling</span>
+      <span class="swipe-pill">Link in Comments 👇</span>
+    </footer>
+  </section>
+
+</body>
+</html>

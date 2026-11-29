@@ -9,3 +9,4 @@ export * from './modules/prompts/clipboard.js';
 export * from './modules/prompts/index.js';
 export * from './mcp-server.js';
 export * from './web/server.js';
+export * from './installer.js';
