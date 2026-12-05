@@ -6,6 +6,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
+    "code-compass": "./dist/cli.js",
     "antigravity-tools": "./dist/cli.js",
     "agy-tools": "./dist/cli.js",
     "prompt-lib": "./dist/cli.js"
@@ -30,11 +31,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/spyshow/antigravity-tools.git"
+    "url": "git+https://github.com/spyshow/code-compass.git"
   },
-  "homepage": "https://github.com/spyshow/antigravity-tools#readme",
+  "homepage": "https://github.com/spyshow/code-compass#readme",
   "bugs": {
-    "url": "https://github.com/spyshow/antigravity-tools/issues"
+    "url": "https://github.com/spyshow/code-compass/issues"
   },
   "scripts": {
     "build": "tsc && node -e \"import('fs').then(fs => fs.cpSync('src/web/public', 'dist/web/public', { recursive: true, force: true }))\"",

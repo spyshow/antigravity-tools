@@ -12,15 +12,15 @@ Every contribution matters, whether it's a 3-line prompt pack, a bug report with
 No TypeScript required. Add a curated `.json` prompt pack under [`community-prompts/`](./community-prompts/) following the schema documented in [`community-prompts/README.md`](./community-prompts/README.md). Every accepted pack is directly importable via the Prompt Library UI and credited in release notes.
 
 ### 2. Report Bugs & Friction
-Open a [Bug Report](https://github.com/spyshow/antigravity-tools/issues/new?template=bug_report.yml) with:
+Open a [Bug Report](https://github.com/spyshow/code-compass/issues/new?template=bug_report.yml) with:
 - Your OS and Node.js version (`node -v`)
 - Which surface you used (Antigravity Sidecar, MCP Client, Standalone Web UI, or CLI)
 - Steps to reproduce and any error output
 
-> For general setup questions, MCP configs, or sharing workflows, please start a thread in [GitHub Discussions](https://github.com/spyshow/antigravity-tools/discussions) so answers stay searchable for everyone.
+> For general setup questions, MCP configs, or sharing workflows, please start a thread in [GitHub Discussions](https://github.com/spyshow/code-compass/discussions) so answers stay searchable for everyone.
 
 ### 3. Propose Features or New Modules
-Open a [Feature / Module Proposal](https://github.com/spyshow/antigravity-tools/issues/new?template=feature_request.yml) before writing a large PR so we can align on scope and keep the core lean.
+Open a [Feature / Module Proposal](https://github.com/spyshow/code-compass/issues/new?template=feature_request.yml) before writing a large PR so we can align on scope and keep the core lean.
 
 ### 4. Submit Code or Documentation PRs
 Great places to jump in:
@@ -45,8 +45,8 @@ Please keep these design principles intact when submitting code:
 ## Local Development Setup
 
 ```bash
-git clone https://github.com/spyshow/antigravity-tools.git
-cd antigravity-tools
+git clone https://github.com/spyshow/code-compass.git
+cd code-compass
 npm install
 npm test
 ```

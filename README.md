@@ -5,7 +5,7 @@
 <h1 align="center">Code Compass</h1>
 
 <p align="center">
-  <em>Plugin ID: <code>code-compass</code> · Repository: <code>spyshow/antigravity-tools</code></em><br />
+  <em>Plugin ID: <code>code-compass</code> · Repository: <code>spyshow/code-compass</code></em><br />
   <strong>A free, local-first, zero-dependency developer productivity toolkit for <a href="https://antigravity.google/docs/plugins/">Google Antigravity</a>, any MCP client (Claude Desktop, Cursor, Windsurf, Cline), or standalone use — featuring a Prompt Library, AI Strategic Roadmap Planner, Codebase Ideation & Security Auditor, and Agency Agents Integration Hub.</strong>
 </p>
 
@@ -25,7 +25,7 @@
 
 > **Try it in 30 seconds (no API key or IDE setup required):**
 > ```bash
-> git clone https://github.com/spyshow/antigravity-tools.git && cd antigravity-tools && npm install && npm run build && npm run ui
+> git clone https://github.com/spyshow/code-compass.git && cd code-compass && npm install && npm run build && npm run ui
 > ```
 > Or install directly into Google Antigravity with one command: `npm run install-plugin` (preview first with `node dist/cli.js install-plugin --dry-run`).
 
@@ -156,8 +156,8 @@ Native TypeScript bridge for the 280+ specialist skills from [Agency Agents](htt
 
 #### 1. Clone, Build, and Install in One Step
 ```bash
-git clone https://github.com/spyshow/antigravity-tools.git
-cd antigravity-tools
+git clone https://github.com/spyshow/code-compass.git
+cd code-compass
 npm install
 npm run build
 npm run install-plugin
@@ -222,13 +222,13 @@ If you only want the 23 MCP tools in Antigravity or another MCP-compatible clien
   "mcpServers": {
     "toolkit": {
       "command": "node",
-      "args": ["/absolute/path/to/antigravity-tools/dist/mcp-server.js"]
+      "args": ["/absolute/path/to/code-compass/dist/mcp-server.js"]
     }
   }
 }
 ```
 
-On Windows, use an escaped path such as `"C:\\path\\to\\antigravity-tools\\dist\\mcp-server.js"`.
+On Windows, use an escaped path such as `"C:\\path\\to\\code-compass\\dist\\mcp-server.js"`.
 
 ---
 
@@ -251,7 +251,7 @@ On Windows, you can also invoke the CLI via `bin\agy-tools.cmd` (or add `./bin` 
 ### Updating the Plugin
 
 ```bash
-cd antigravity-tools
+cd code-compass
 git pull
 npm install
 npm run build
@@ -406,7 +406,7 @@ node dist/cli.js help
 Conforms to the [Google Antigravity Build Plugins Specification](https://antigravity.google/docs/build-plugins/) ([JSON Schema](https://antigravity.google/schemas/v1/plugin.json)):
 
 ```text
-antigravity-tools/
+code-compass/
 ├── plugin.json                     # Antigravity plugin manifest ($schema v1)
 ├── README.md                       # Pre-install documentation & usage guide
 ├── mcp_config.json                 # MCP server stdio definition (${PLUGIN_ROOT})
@@ -506,7 +506,7 @@ npm test
 Antigravity Tools is free, open-source software built in the open. Contributions of all sizes are welcome:
 
 - **Share a Prompt Pack:** Browse or contribute curated `{{variable}}` packs in [`community-prompts/`](./community-prompts/README.md) (no TypeScript required).
-- **Ask Questions & Share Workflows:** Use [GitHub Discussions](https://github.com/spyshow/antigravity-tools/discussions) for setup help, MCP configurations, and Show & Tell.
+- **Ask Questions & Share Workflows:** Use [GitHub Discussions](https://github.com/spyshow/code-compass/discussions) for setup help, MCP configurations, and Show & Tell.
 - **Contribute Code or Modules:** Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) for development guidelines and our zero-runtime-dependency guardrails.
 - **Code of Conduct:** All community spaces follow [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 

@@ -621,7 +621,7 @@ export class RoadmapGenerator {
             }
         }
         lines.push(`---`);
-        lines.push(`*Generated locally with [Antigravity Tools](https://github.com/spyshow/antigravity-tools) — Offline-first MoSCoW & Competitor Analysis Architecture.*`);
+        lines.push(`*Generated locally with [Code Compass](https://github.com/spyshow/code-compass) — Offline-first MoSCoW & Competitor Analysis Architecture.*`);
         return lines.join('\n');
     }
 }

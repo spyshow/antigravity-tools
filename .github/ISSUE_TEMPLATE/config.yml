@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: 💬 Help & Setup Questions
-    url: https://github.com/spyshow/antigravity-tools/discussions
+    url: https://github.com/spyshow/code-compass/discussions
     about: Ask setup, MCP configuration, or usage questions in GitHub Discussions.
   - name: 📚 Community Prompt Packs & Workflows
-    url: https://github.com/spyshow/antigravity-tools/discussions
+    url: https://github.com/spyshow/code-compass/discussions
     about: Browse or share reusable {{variable}} prompt packs and Agency pipelines.
   - name: 💡 Ideas & RFCs
-    url: https://github.com/spyshow/antigravity-tools/discussions
+    url: https://github.com/spyshow/code-compass/discussions
     about: Discuss new module ideas or roadmap priorities with other developers.
