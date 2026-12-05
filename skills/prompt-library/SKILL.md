@@ -1,6 +1,9 @@
 ---
 name: prompt-library
-description: "Save, search, interpolate, and paste reusable developer prompts with variables directly from the Antigravity prompt library to the clipboard."
+description: >-
+  Save, search, interpolate, and paste reusable developer prompts with
+  variables from the local Prompt Library to the clipboard. Use when the user
+  asks to list, search, save, render, or paste reusable prompt templates.
 ---
 
 # Prompt Library Skill

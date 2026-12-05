@@ -1,6 +1,10 @@
 ---
 name: ai-roadmap
-description: "AI-assisted project discovery, competitor intelligence benchmarking, and phased MoSCoW roadmap generation modeled after Aperant."
+description: >-
+  AI-assisted project discovery, competitor intelligence benchmarking, and
+  phased MoSCoW roadmap generation. Use when the user asks to analyze a
+  project, benchmark competitors, generate or update a feature roadmap, or
+  export ROADMAP.md.
 ---
 
 # AI Roadmap & Competitor Planner Skill

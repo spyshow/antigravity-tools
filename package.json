@@ -13,6 +13,7 @@
   "files": [
     "dist",
     "src",
+    "scripts",
     "skills",
     "rules",
     "sidecars",
@@ -42,6 +43,7 @@
     "mcp": "node dist/mcp-server.js",
     "ui": "node dist/cli.js ui",
     "install-plugin": "node dist/cli.js install-plugin",
+    "validate-plugin": "agy plugin validate --strict .",
     "test": "npm run build && node --test dist/tests/**/*.test.js"
   },
   "keywords": [

@@ -1,10 +1,11 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Antigravity Tools Logo" width="128" />
+  <img src="assets/logo.png" alt="Code Compass Logo" width="128" />
 </p>
 
-<h1 align="center">Antigravity Tools</h1>
+<h1 align="center">Code Compass</h1>
 
 <p align="center">
+  <em>Plugin ID: <code>code-compass</code> · Repository: <code>spyshow/antigravity-tools</code></em><br />
   <strong>A free, local-first, zero-dependency developer productivity toolkit for <a href="https://antigravity.google/docs/plugins/">Google Antigravity</a>, any MCP client (Claude Desktop, Cursor, Windsurf, Cline), or standalone use — featuring a Prompt Library, AI Strategic Roadmap Planner, Codebase Ideation & Security Auditor, and Agency Agents Integration Hub.</strong>
 </p>
 
@@ -15,7 +16,11 @@
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.7%2B-3178c6?style=flat-square" alt="TypeScript"></a>
   <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP-23%20Tools-8b5cf6?style=flat-square" alt="MCP Protocol"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-orange?style=flat-square" alt="License"></a>
-  <a href="#-development--testing"><img src="https://img.shields.io/badge/Tests-34%2F34%20Passing-brightgreen?style=flat-square" alt="Tests"></a>
+  <a href="#-development--testing"><img src="https://img.shields.io/badge/Tests-36%2F36%20Passing-brightgreen?style=flat-square" alt="Tests"></a>
+</p>
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Antigravity Tools Live Walkthrough — Prompt Library, MoSCoW Roadmap, Offline Security/Perf Audit, and Agency Agents Hub" width="900" />
 </p>
 
 > **Try it in 30 seconds (no API key or IDE setup required):**
@@ -158,44 +163,44 @@ npm run build
 npm run install-plugin
 ```
 
-`npm run install-plugin` automatically copies the plugin bundle into `~/.gemini/config/plugins/antigravity-tools` and registers both the plugin and sidecar inside `~/.gemini/config/config.json` (preserving all existing plugins and settings). Pass `--dry-run` (`node dist/cli.js install-plugin --dry-run`) to preview paths before writing anything.
+`npm run install-plugin` automatically copies the plugin bundle into `~/.gemini/config/plugins/code-compass` and registers both the plugin and sidecar inside `~/.gemini/config/config.json` (preserving all existing plugins and settings). Pass `--dry-run` (`node dist/cli.js install-plugin --dry-run`) to preview paths before writing anything. You can also validate and install via the official Antigravity CLI (`agy plugin validate --strict .` and `agy plugin install .`).
 
-*(Optional)* Verify everything compiles and passes all 34 tests:
+*(Optional)* Verify everything compiles and passes all 36 tests:
 ```bash
 npm test
 ```
 
 #### 2. Restart Antigravity
-Restart Google Antigravity (or start a new session), click the **Plugins** icon in the right-hand Auxiliary Pane, and open **Antigravity Tools**.
+Restart Google Antigravity (or start a new session), click the **Plugins** icon in the right-hand Auxiliary Pane, and open **Code Compass**.
 
 <details>
 <summary>Manual installation steps (if you prefer copying files and editing config.json yourself)</summary>
 
 **Windows (PowerShell):**
 ```powershell
-$target = "$env:USERPROFILE\.gemini\config\plugins\antigravity-tools"
+$target = "$env:USERPROFILE\.gemini\config\plugins\code-compass"
 New-Item -ItemType Directory -Path $target -Force | Out-Null
 
-Copy-Item -Path "dist", "src", "skills", "rules", "sidecars", "assets", "bin", "plugin.json", "mcp_config.json", "package.json", "README.md" -Destination $target -Recurse -Force
+Copy-Item -Path "dist", "src", "scripts", "skills", "rules", "sidecars", "assets", "bin", "plugin.json", "mcp_config.json", "package.json", "README.md" -Destination $target -Recurse -Force
 ```
 
 **macOS / Linux (Bash):**
 ```bash
-TARGET="$HOME/.gemini/config/plugins/antigravity-tools"
+TARGET="$HOME/.gemini/config/plugins/code-compass"
 mkdir -p "$TARGET"
-cp -R dist src skills rules sidecars assets bin plugin.json mcp_config.json package.json README.md "$TARGET"
+cp -R dist src scripts skills rules sidecars assets bin plugin.json mcp_config.json package.json README.md "$TARGET"
 ```
 
 Then ensure `~/.gemini/config/config.json` contains:
 ```json
 {
   "plugins": {
-    "antigravity-tools": {
+    "code-compass": {
       "enabled": true
     }
   },
   "sidecars": {
-    "antigravity-tools/prompt_library": {
+    "code-compass/prompt_library": {
       "projectId": "default",
       "resolvedPermissions": null,
       "schemaVersion": 1
@@ -215,7 +220,7 @@ If you only want the 23 MCP tools in Antigravity or another MCP-compatible clien
 ```json
 {
   "mcpServers": {
-    "antigravity-toolkit": {
+    "toolkit": {
       "command": "node",
       "args": ["/absolute/path/to/antigravity-tools/dist/mcp-server.js"]
     }
@@ -398,15 +403,22 @@ node dist/cli.js help
 
 ## 📂 Architecture & Directory Structure
 
-Conforms to the [Antigravity Plugins Specification](https://antigravity.google/schemas/v1/plugin.json):
+Conforms to the [Google Antigravity Build Plugins Specification](https://antigravity.google/docs/build-plugins/) ([JSON Schema](https://antigravity.google/schemas/v1/plugin.json)):
 
 ```text
 antigravity-tools/
-├── plugin.json                     # Antigravity plugin manifest
-├── mcp_config.json                 # MCP server stdio definition
+├── plugin.json                     # Antigravity plugin manifest ($schema v1)
+├── README.md                       # Pre-install documentation & usage guide
+├── mcp_config.json                 # MCP server stdio definition (${PLUGIN_ROOT})
 ├── package.json                    # Package metadata, bin, and npm scripts
 ├── tsconfig.json                   # TypeScript compiler config (ESM + ES2022)
-├── assets/                         # Plugin logo & icon assets (PNG/SVG)
+├── assets/                         # Bundled 1:1 square plugin logo & icon assets
+│   ├── logo.png
+│   └── logo.svg
+├── scripts/                        # Cross-platform plugin launchers (0755 in bundles)
+│   ├── mcp-server.mjs              # MCP stdio entrypoint
+│   ├── sidecar-server.mjs          # Sidecar HTTP server launcher
+│   └── agy-tools.mjs               # Cross-platform CLI launcher
 ├── bin/
 │   └── agy-tools.cmd               # Windows CLI wrapper
 ├── skills/                         # Built-in Antigravity agent skills
@@ -414,15 +426,14 @@ antigravity-tools/
 │   ├── ideation/SKILL.md
 │   └── prompt-library/SKILL.md
 ├── rules/
-│   └── prompt-library.md           # Agent behavioral rules for prompt reuse
+│   └── prompt-library.md           # Frontmatter-configured rule (trigger: always_on)
 ├── sidecars/
 │   └── prompt_library/             # Sidecar Aux Pane definition & static assets
 │       ├── sidecar.json            # Sidecar process & entrypoint registration
 │       ├── ui.html                 # Aux Pane HTML shell (loads /preload.js)
 │       ├── index.html              # Dashboard HTML mirror
 │       ├── app.js                  # Client UI controller
-│       ├── styles.css              # Dark-theme UI styles
-│       └── dist/server.js          # Sidecar launcher importing ../../../dist/
+│       └── styles.css              # Dark-theme UI styles
 └── src/
     ├── types.ts                    # Shared PluginModule & MCP contracts
     ├── index.ts                    # Public package exports
@@ -440,9 +451,10 @@ antigravity-tools/
     ├── web/
     │   ├── server.ts               # HTTP server, /api/* dispatcher, /preload.js & clipboard bridge
     │   └── public/                 # Canonical web assets (synced to dist/web/public & sidecars/)
-    └── tests/                      # Automated node:test suite (30 tests across 7 files)
+    └── tests/                      # Automated node:test suite (36 tests across 8 files)
         ├── agency.test.ts
         ├── ideation.test.ts
+        ├── installer.test.ts
         ├── interpolator.test.ts
         ├── roadmap.test.ts
         ├── service.test.ts
@@ -472,7 +484,7 @@ npm run build
 # Watch mode during backend TypeScript development
 npm run build:watch
 
-# Build and run the full node:test suite (30 tests)
+# Build and run the full node:test suite (36 tests)
 npm test
 ```
 
@@ -482,7 +494,7 @@ npm test
 
 ## 🔧 Troubleshooting
 
-- **Sidecar pane fails to load in Antigravity**: Confirm `npm run build` succeeded and that you copied `dist/` alongside `sidecars/` into `~/.gemini/config/plugins/antigravity-tools/`.
+- **Sidecar pane fails to load in Antigravity**: Confirm `npm run build` succeeded and that you copied `dist/` alongside `sidecars/` into `~/.gemini/config/plugins/code-compass/`.
 - **"Failed to copy to clipboard" on Linux**: Install a native clipboard binary (`sudo apt install wl-clipboard` on Wayland or `sudo apt install xclip` on X11) so `POST /api/clipboard` can write to the system clipboard.
 - **Port `4321` is already in use**: The server automatically falls back to an available ephemeral port (`EADDRINUSE` handling), or you can set `AGY_TOOLKIT_PORT=4500` / pass `--port 4500` to `node dist/cli.js ui`.
 - **Showing the wrong project in the sidecar**: Click **Sync** in the **📁 Project** header bar to re-read your active Antigravity conversation workspace, or click **Change** to enter the folder path manually.

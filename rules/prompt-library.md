@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Guidelines for searching, saving, and interpolating reusable prompts from the Prompt Library.
+---
+
 # Antigravity Prompt Library Guidelines
 
 When interacting with prompts and task execution in Antigravity:

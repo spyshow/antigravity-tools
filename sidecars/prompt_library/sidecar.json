@@ -1,19 +1,19 @@
 {
   "command": "node",
   "args": [
-    "dist/server.js"
+    "../../scripts/sidecar-server.mjs"
   ],
-  "description": "Interactive Antigravity Tools Suite (Prompts, Roadmap & Ideation)",
-  "display_name": "Antigravity Tools",
+  "description": "Interactive Code Compass Suite (Prompts, Roadmap, Ideation & Agency Hub)",
+  "display_name": "Code Compass",
   "has_web_ui": true,
   "restart_policy": "always",
   "ui_config": {
-    "display_name": "Antigravity Tools",
+    "display_name": "Code Compass",
     "views": [
       {
         "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
         "path": "/ui.html",
-        "title": "Antigravity Tools"
+        "title": "Code Compass"
       }
     ]
   }

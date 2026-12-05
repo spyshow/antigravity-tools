@@ -24,6 +24,7 @@ export interface InstallPluginResult {
 const PLUGIN_ENTRIES = [
   'dist',
   'src',
+  'scripts',
   'skills',
   'rules',
   'sidecars',
@@ -46,13 +47,13 @@ export function getDefaultGeminiConfigRoot(): string {
 }
 
 /**
- * Installs Antigravity Tools into ~/.gemini/config/plugins/antigravity-tools
+ * Installs Code Compass (antigravity-tools) into ~/.gemini/config/plugins/code-compass
  * and registers the plugin & sidecar in ~/.gemini/config/config.json.
  */
 export function installAntigravityPlugin(options: InstallPluginOptions = {}): InstallPluginResult {
   const sourceDir = path.resolve(options.sourceDir || resolvePackageRoot());
   const configRoot = path.resolve(options.configRoot || getDefaultGeminiConfigRoot());
-  const pluginTargetDir = path.join(configRoot, 'plugins', 'antigravity-tools');
+  const pluginTargetDir = path.join(configRoot, 'plugins', 'code-compass');
   const configPath = path.join(configRoot, 'config.json');
   const dryRun = options.dryRun === true;
 
@@ -97,8 +98,8 @@ export function installAntigravityPlugin(options: InstallPluginOptions = {}): In
     existingConfig.plugins && typeof existingConfig.plugins === 'object' && !Array.isArray(existingConfig.plugins)
       ? { ...existingConfig.plugins }
       : {};
-  nextPlugins['antigravity-tools'] = {
-    ...(nextPlugins['antigravity-tools'] || {}),
+  nextPlugins['code-compass'] = {
+    ...(nextPlugins['code-compass'] || {}),
     enabled: true
   };
 
@@ -106,8 +107,8 @@ export function installAntigravityPlugin(options: InstallPluginOptions = {}): In
     existingConfig.sidecars && typeof existingConfig.sidecars === 'object' && !Array.isArray(existingConfig.sidecars)
       ? { ...existingConfig.sidecars }
       : {};
-  if (!nextSidecars['antigravity-tools/prompt_library']) {
-    nextSidecars['antigravity-tools/prompt_library'] = {
+  if (!nextSidecars['code-compass/prompt_library']) {
+    nextSidecars['code-compass/prompt_library'] = {
       projectId: 'default',
       resolvedPermissions: null,
       schemaVersion: 1

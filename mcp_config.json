@@ -1,8 +1,10 @@
 {
   "mcpServers": {
-    "antigravity-toolkit": {
+    "toolkit": {
       "command": "node",
-      "args": ["dist/mcp-server.js"]
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp-server.mjs"
+      ]
     }
   }
 }

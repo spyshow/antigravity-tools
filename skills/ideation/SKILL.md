@@ -1,6 +1,10 @@
 ---
 name: ideation
-description: "Discover code-revealed feature ideas, performance bottlenecks, security vulnerabilities, and code quality technical debt (inspired by Aperant)."
+description: >-
+  Discover code-revealed feature ideas, performance bottlenecks, security
+  vulnerabilities, and code quality technical debt. Use when the user asks to
+  ideate, audit the codebase, scan for security or performance issues, or
+  export IDEATION.md.
 ---
 
 # Codebase Ideation & Audit Skill
